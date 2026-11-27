@@ -1,0 +1,63 @@
+<section class="fotos" cdkDropListGroup aria-label="Mis fotos">
+  <div class="encabezado-seccion">Mis fotos</div>
+  <p class="ayuda">Sube fotos al banco y arrástralas desde el asa <span class="asa-demo" aria-hidden="true">⋮⋮</span> hasta tu foto de perfil o tu galería.</p>
+
+  @if (aviso()) { <p class="aviso" role="status">{{ aviso() }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <div class="destinos">
+    <div class="bloque">
+      <span class="etiqueta">Foto de perfil</span>
+      <div id="lista-principal" class="zona principal" cdkDropList cdkDropListSortingDisabled [cdkDropListData]="listaPrincipal()" (cdkDropListDropped)="soltarEnPrincipal($event)" aria-label="Foto de perfil. Suelta aquí una foto.">
+        @for (id of listaPrincipal(); track id) {
+          <div class="foto" cdkDrag [cdkDragData]="id">
+            <img [src]="src(id)" alt="Tu foto de perfil" />
+            <span class="asa" cdkDragHandle aria-label="Arrastrar foto de perfil" role="button" tabindex="-1">⋮⋮</span>
+            <button type="button" class="x" (click)="quitarPerfil()" aria-label="Quitar la foto de perfil">×</button>
+          </div>
+        } @empty {
+          <span class="vacio">Suelta aquí tu foto de perfil</span>
+        }
+      </div>
+    </div>
+
+    <div class="bloque amplio">
+      <span class="etiqueta">Galería ({{ datos.galeria().length }}/{{ maxGaleria }})</span>
+      <div id="lista-galeria" class="zona galeria" cdkDropList cdkDropListOrientation="mixed" [cdkDropListData]="datos.galeria()" (cdkDropListDropped)="soltarEnGaleria($event)" aria-label="Galería de fotos. Suelta aquí para agregar y arrastra para ordenar.">
+        @for (f of galeriaFotos(); track f.id; let n = $index) {
+          <div class="foto" cdkDrag [cdkDragData]="f.id">
+            <img [src]="f.src" [alt]="'Foto ' + (n + 1) + ' de tu galería'" />
+            <span class="asa" cdkDragHandle aria-label="Arrastrar para reordenar" role="button" tabindex="-1">⋮⋮</span>
+            <button type="button" class="x" (click)="quitarDeGaleria(f.id)" [attr.aria-label]="'Quitar la foto ' + (n + 1) + ' de la galería'">×</button>
+          </div>
+        } @empty {
+          <span class="vacio">Suelta aquí las fotos de tu galería</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <span class="etiqueta">Banco de fotos ({{ datos.banco().length }}/{{ maxBanco }})</span>
+  <div id="lista-banco" class="zona banco" [class.soltando]="soltando()" cdkDropList cdkDropListSortingDisabled [cdkDropListEnterPredicate]="noSoltar" [cdkDropListData]="datos.banco()"
+       (dragover)="sobreZona($event)" (dragleave)="soltando.set(false)" (drop)="soltarArchivos($event)" aria-label="Banco de fotos">
+    @for (f of datos.banco(); track f.id; let n = $index) {
+      <div class="foto" cdkDrag [cdkDragData]="f.id">
+        <img [src]="f.src" [alt]="'Foto ' + (n + 1) + ' del banco'" />
+        <span class="asa" cdkDragHandle aria-label="Arrastrar esta foto al perfil o a la galería" role="button" tabindex="-1">⋮⋮</span>
+        <button type="button" class="x" (click)="eliminar(f.id)" [attr.aria-label]="'Eliminar la foto ' + (n + 1) + ' del banco'">×</button>
+        <div class="acciones">
+          <button type="button" (click)="usarDePerfil(f.id)" [attr.aria-label]="'Usar la foto ' + (n + 1) + ' de perfil'">Perfil</button>
+          <button type="button" (click)="alGaleria(f.id)" [attr.aria-label]="'Agregar la foto ' + (n + 1) + ' a la galería'">Galería</button>
+        </div>
+      </div>
+    } @empty {
+      <span class="vacio">Aún no tienes fotos. Sube algunas o suéltalas aquí.</span>
+    }
+  </div>
+
+  <label class="boton boton-borde subir" [class.desactivado]="datos.banco().length >= maxBanco">
+    {{ cargando() ? 'Subiendo…' : 'Subir fotos' }}
+    <input type="file" accept="image/*" multiple (change)="elegirArchivos($event)" [disabled]="cargando() || datos.banco().length >= maxBanco" />
+  </label>
+  <p class="ayuda">Se reducen y se guardan solo en tu navegador.</p>
+</section>

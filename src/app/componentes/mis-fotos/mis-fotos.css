@@ -1,0 +1,27 @@
+:host { display: block; margin: 22px 0 6px; }
+.fotos { display: flex; flex-direction: column; gap: 8px; }
+.destinos { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: start; }
+.bloque { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.zona { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; min-height: 100px; border: 2px dashed var(--salmon); border-radius: 14px; background: var(--crema); }
+.principal { min-height: 120px; align-items: center; justify-content: center; }
+.banco.soltando { background: var(--rosa); border-style: solid; }
+.vacio { margin: auto; text-align: center; font-size: 17px; opacity: 0.75; padding: 6px; }
+.foto { position: relative; width: 92px; height: 92px; border-radius: 12px; overflow: hidden; border: 2px solid var(--salmon); background: #fff; flex: none; }
+.principal .foto { width: 100px; height: 100px; border-radius: 50%; border-width: 3px; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.asa { position: absolute; top: 3px; left: 3px; min-width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: rgba(251, 248, 243, 0.92); color: var(--rojo); font-size: 16px; letter-spacing: -3px; cursor: grab; touch-action: none; user-select: none; }
+.asa:active { cursor: grabbing; }
+.x { position: absolute; top: 3px; right: 3px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--rojo); color: var(--crema); cursor: pointer; font-size: 18px; line-height: 1; padding: 0; }
+.acciones { position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(251, 248, 243, 0.94); }
+.acciones button { flex: 1; border: 0; background: none; color: var(--rojo); font: inherit; font-size: 14px; padding: 4px 0; cursor: pointer; min-height: 28px; }
+.acciones button + button { border-left: 1px solid var(--linea); }
+.acciones button:hover { background: var(--rosa); }
+.asa-demo { color: var(--rojo); letter-spacing: -3px; }
+.subir { align-self: flex-start; position: relative; cursor: pointer; margin-top: 4px; }
+.subir.desactivado { opacity: 0.5; cursor: not-allowed; }
+.subir input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.subir input:disabled { cursor: not-allowed; }
+.subir:focus-within { outline: 3px solid var(--rojo); outline-offset: 2px; }
+/* Mientras se arrastra, la foto flotante conserva su tamaño */
+.cdk-drag-preview.foto { box-shadow: 4px 4px 0 var(--sombra-suave); }
+@media (max-width: 560px) { .destinos { grid-template-columns: 1fr; } .principal { justify-content: flex-start; } }
