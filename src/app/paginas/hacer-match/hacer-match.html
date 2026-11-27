@@ -1,0 +1,67 @@
+@if (nuevoMatch(); as nombre) {
+  <div class="banner" role="status">
+    @if (nombre.mutuo) {
+      <strong>¡Es un match con {{ nombre.nombre }}!</strong>
+    } @else {
+      <strong>Le diste «me gusta» a {{ nombre.nombre }}. Ya puedes escribirle desde Matches.</strong>
+    }
+    <a routerLink="/matches" class="boton-texto">Ver mis matches</a>
+  </div>
+}
+
+@if (actual(); as c) {
+  <section class="escena" aria-label="Persona sugerida">
+    <div class="foto">
+      <app-foto-sello [etiqueta]="'Foto de ' + c.nombre" [src]="c.foto" />
+      <button type="button" class="ciudad" (click)="mapaAbierto.set(true)" [attr.aria-label]="'Ver en el mapa dónde vive ' + c.nombre">
+        <app-matasellos [ciudad]="c.ciudad" [detalle]="'Ver mapa'" [ancho]="210" />
+      </button>
+      <div class="acciones">
+        <button type="button" class="redondo equis" aria-label="Pasar" (click)="pasar()">
+          <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M7 7 L25 25 M25 7 L7 25" stroke="var(--rojo)" stroke-width="4.5" stroke-linecap="round" fill="none" /></svg>
+        </button>
+        <button type="button" class="redondo corazon" aria-label="Me gusta" (click)="darCorazon()">
+          <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path d="M16 28 C4 19 3 11 8.5 8 C12 6.2 15 8 16 10.5 C17 8 20 6.2 23.5 8 C29 11 28 19 16 28 Z" fill="var(--crema-2)" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="sello-btn" (click)="ventanaAbierta.set(true)" [attr.aria-label]="'Ver conexión en común con ' + c.nombre">
+      <app-sello-conexion [nombre]="c.presentaPor" [tamano]="150" />
+    </button>
+
+    <div class="info">
+      <div class="etiqueta-grande">Te presenta {{ c.presentaPor }}</div>
+      <h1>{{ c.nombre }}, {{ c.edad }}</h1>
+      <p class="bio">{{ c.bio }}</p>
+
+      <div class="encabezado-seccion">Le gusta</div>
+      <ul class="gustos">
+        @for (g of c.gustos; track g) {
+          <li>{{ g }}</li>
+        }
+      </ul>
+
+      <div class="encabezado-seccion">Nota de {{ c.presentaPor }}</div>
+      <p class="nota">“{{ c.nota }}”</p>
+
+      <p class="quedan">{{ quedan() }} {{ quedan() === 1 ? 'persona' : 'personas' }} por conocer hoy</p>
+    </div>
+  </section>
+
+  @if (mapaAbierto()) {
+    <app-ventana-mapa [nombre]="c.nombre" [ciudad]="c.ciudad" (cerrar)="mapaAbierto.set(false)" />
+  }
+  @if (ventanaAbierta()) {
+    <app-ventana-conexion [candidato]="c" (cerrar)="ventanaAbierta.set(false)" />
+  }
+} @else {
+  <section class="vacio">
+    <h1>Por hoy es todo</h1>
+    <p>Ya viste a todos los amigos de tus amigos. Las personas que te gustaron están en Matches. Vuelve mañana o agrega más conexiones para ver más perfiles.</p>
+    <div class="botones">
+      <a routerLink="/conexiones" class="boton">Agregar amigos</a>
+      @if (hayOmitidos()) { <button type="button" class="boton boton-borde" (click)="reiniciar()">Volver a ver a quienes pasaste</button> }
+    </div>
+  </section>
+}
