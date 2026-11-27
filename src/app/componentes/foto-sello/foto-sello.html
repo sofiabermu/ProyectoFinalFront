@@ -1,0 +1,14 @@
+<div class="sello" [class.chico]="tamano() === 'chico'">
+  <div class="anillo">
+    <div class="foto">
+      @if (imagen(); as s) {
+        <img [src]="s" [alt]="etiqueta()" (error)="alFallar()" />
+      } @else {
+        <svg viewBox="0 0 300 360" role="img" [attr.aria-label]="etiqueta()">
+          <circle cx="150" cy="120" r="64" fill="#1E1210" />
+          <path d="M30 360 C30 250 85 205 150 205 C215 205 270 250 270 360 Z" fill="#1E1210" />
+        </svg>
+      }
+    </div>
+  </div>
+</div>
