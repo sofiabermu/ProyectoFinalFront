@@ -1,0 +1,31 @@
+<svg
+  viewBox="0 0 230 80"
+  [attr.width]="ancho()"
+  [attr.height]="ancho() * 80 / 230"
+  role="img"
+  [attr.aria-label]="'Ubicación: ' + ciudad() + (detalle() ? ', ' + detalle() : '')"
+  [style.transform]="'rotate(' + rotacion() + 'deg)'"
+>
+  <defs>
+    <filter [attr.id]="uid + 'tinta'" x="-6%" y="-10%" width="112%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="onda" />
+      <feDisplacementMap in="SourceGraphic" in2="onda" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="borde" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="13" result="grano" />
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 0 0 0 -2.7" result="motas" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="mancha" />
+      <feColorMatrix in="mancha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.5" result="tenue" />
+      <feComposite in="borde" in2="motas" operator="in" result="a" />
+      <feComposite in="a" in2="tenue" operator="in" />
+    </filter>
+  </defs>
+  <g [attr.filter]="'url(#' + uid + 'tinta)'" opacity="0.88" stroke="var(--tinta-sello-2)" fill="none">
+    <rect x="3" y="3" width="224" height="74" rx="10" stroke-width="3.5" />
+    <rect x="11" y="11" width="208" height="58" rx="6" stroke-width="1.8" />
+    <g fill="var(--tinta-sello-2)" stroke="none" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800">
+      <text x="115" [attr.y]="detalle() ? 40 : 46" text-anchor="middle" [attr.font-size]="tamanoLetra()" letter-spacing="2">• {{ ciudad().toUpperCase() }} •</text>
+      @if (detalle()) {
+        <text x="115" y="58" text-anchor="middle" font-size="10" letter-spacing="2">{{ detalle().toUpperCase() }}</text>
+      }
+    </g>
+  </g>
+</svg>
