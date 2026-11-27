@@ -1,0 +1,33 @@
+<nav class="menu" aria-label="Principal">
+  <button type="button" class="hamburguesa" (click)="alternar()" [attr.aria-expanded]="abierto()" aria-controls="enlaces-menu" aria-label="Abrir menú">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      @if (abierto()) {
+        <path d="M7 7 L25 25 M25 7 L7 25" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      } @else {
+        <path d="M5 9 H27 M5 16 H27 M5 23 H27" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      }
+    </svg>
+  </button>
+  <span class="marca">Amigos de amigos</span>
+
+  <div id="enlaces-menu" class="enlaces" [class.abierto]="abierto()">
+    <a routerLink="/hacer-match" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar()">Hacer Match</a>
+    <a routerLink="/conexiones" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar()">Conexiones</a>
+    <a routerLink="/matches" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar()">Matches</a>
+    <a routerLink="/chat" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar()">
+      Chat
+      @if (datos.totalSinLeer() > 0) {
+        <span class="punto" role="img" aria-label="Tienes mensajes nuevos"></span>
+      }
+    </a>
+  </div>
+
+  <a routerLink="/perfil" routerLinkActive="activo" ariaCurrentWhenActive="page" class="perfil" aria-label="Mi perfil" (click)="cerrar()">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="var(--crema)" stroke="var(--salmon)" stroke-width="3" />
+      <circle cx="24" cy="24" r="17" fill="var(--salmon)" />
+      <circle cx="24" cy="19" r="5.5" fill="var(--rojo)" />
+      <path d="M13 36 C13 29 18 27 24 27 C30 27 35 29 35 36 C32 39 28 40.5 24 40.5 C20 40.5 16 39 13 36 Z" fill="var(--rojo)" />
+    </svg>
+  </a>
+</nav>

@@ -1,0 +1,13 @@
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 16px 28px;
+  border-top: 2px solid var(--rojo-borde);
+  font-size: 18px;
+}
+.enlaces { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.enlaces a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; }
+.enlaces a:hover { color: var(--rojo); }

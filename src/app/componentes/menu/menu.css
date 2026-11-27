@@ -1,0 +1,53 @@
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 28px;
+  border-bottom: 2px solid var(--rojo-borde);
+}
+.enlaces { flex: 1; display: flex; align-items: center; justify-content: space-around; gap: 8px; }
+.menu a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 22px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.menu a:hover { background: var(--hover); }
+/* "activo" lo pone routerLinkActive en el enlace de la página actual */
+.menu a.activo { background: var(--activo); padding: 0 34px; }
+.menu a.perfil { width: 48px; height: 48px; padding: 0; background: none; }
+.menu a.perfil.activo { width: 56px; height: 56px; background: var(--activo); justify-content: center; }
+.punto { width: 12px; height: 12px; border-radius: 50%; background: var(--salmon); border: 2px solid var(--rojo); }
+
+/* Hamburguesa y marca: solo se ven en pantallas chicas */
+.hamburguesa, .marca { display: none; }
+.hamburguesa {
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--rojo);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rojo);
+  cursor: pointer;
+}
+.marca { flex: 1; font-size: 22px; color: var(--rojo); }
+
+@media (max-width: 760px) {
+  .menu { flex-wrap: wrap; padding: 10px 14px; }
+  .hamburguesa { display: inline-flex; }
+  .marca { display: block; }
+  .menu a.perfil, .menu a.perfil.activo { order: 2; width: 48px; height: 48px; background: none; }
+  .enlaces { display: none; order: 3; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 4px; border-top: 1.5px solid var(--linea); }
+  .enlaces.abierto { display: flex; }
+  .enlaces a, .enlaces a.activo { justify-content: flex-start; padding: 0 18px; font-size: 24px; min-height: 48px; }
+}
