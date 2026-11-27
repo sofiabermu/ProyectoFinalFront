@@ -1,0 +1,23 @@
+<div class="pagina">
+  <div class="postal">
+    <div class="franja" aria-hidden="true"></div>
+    <div class="contenido">
+      <div class="etiqueta-grande">Un último paso</div>
+      <h1>¿A quién quieres conocer?</h1>
+      <p class="ayuda">Lo usamos solo para elegir los perfiles que te mostramos. Siempre serán amigos de tus amigos. Podrás cambiarlo en tu perfil.</p>
+
+      <form [formGroup]="form" (ngSubmit)="continuar()" novalidate>
+        <fieldset>
+          <legend class="etiqueta">Quiero conocer</legend>
+          @for (i of interes; track i.valor) {
+            <label class="opcion"><input type="radio" formControlName="interesadoEn" [value]="i.valor" /> {{ i.texto }}</label>
+          }
+        </fieldset>
+
+        @if (form.touched && form.invalid) { <p class="error" role="alert">Elige una opción para continuar.</p> }
+
+        <button type="submit" class="boton">Continuar</button>
+      </form>
+    </div>
+  </div>
+</div>
