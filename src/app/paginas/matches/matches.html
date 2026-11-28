@@ -1,0 +1,55 @@
+<div class="etiqueta-grande">Tus matches</div>
+<h1>Personas que también quieren conocerte</h1>
+<p class="ayuda">Cualquiera de los dos puede escribir primero. Así empieza el chat.</p>
+
+@if (aviso()) { <p class="aviso" role="status">{{ aviso() }}</p> }
+
+@if (datos.leDieronMeGusta().length) {
+  <section class="le-gustas" aria-label="Personas que te dieron me gusta">
+    <div class="encabezado-seccion">Te dieron «me gusta»</div>
+    <ul class="avisos">
+      @for (c of visibles(); track c.id) {
+        <li class="postal aviso-gusta">
+          <div class="mini"><app-foto-sello [etiqueta]="'Foto de ' + c.nombre" [src]="c.foto" tamano="chico" /></div>
+          <div class="texto">
+            <strong>{{ c.nombre }} te dio «me gusta»</strong>
+            <span>{{ c.ciudad }} · Te presenta {{ c.presentaPor }}</span>
+            <button type="button" class="boton-texto" (click)="perfilAbierto.set(c)">Mira su perfil</button>
+          </div>
+          <div class="botones-gusta">
+            <button type="button" class="redondo equis" [attr.aria-label]="'Pasar de ' + c.nombre" (click)="pasar(c)">
+              <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M7 7 L25 25 M25 7 L7 25" stroke="var(--rojo)" stroke-width="4.5" stroke-linecap="round" fill="none" /></svg>
+            </button>
+            <button type="button" class="redondo corazon" [attr.aria-label]="'Darle me gusta a ' + c.nombre" (click)="meGusta(c)">
+              <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 28 C4 19 3 11 8.5 8 C12 6.2 15 8 16 10.5 C17 8 20 6.2 23.5 8 C29 11 28 19 16 28 Z" fill="var(--crema-2)" /></svg>
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+    @if (datos.leDieronMeGusta().length > 4) { <p class="ayuda mas">Y {{ datos.leDieronMeGusta().length - 4 }} más te dieron «me gusta». Responde a estas para ver a las demás.</p> }
+  </section>
+}
+
+@if (perfilAbierto(); as c) {
+  <app-ventana-perfil [candidato]="c" (cerrar)="perfilAbierto.set(null)" (meGusta)="meGusta(c)" (pasar)="pasar(c)" />
+}
+
+<div class="encabezado-seccion titulo-matches">Tus matches</div>
+<ul class="rejilla">
+  @for (m of datos.matches(); track m.id) {
+    <li class="postal tarjeta">
+      <div class="foto"><app-foto-sello [etiqueta]="'Foto de ' + m.nombre" [src]="datos.fotoDe(m)" tamano="chico" /></div>
+      <h2>{{ m.nombre }}</h2>
+      <p class="sub">{{ m.ciudad }} · Te presentó {{ m.presentaPor }}</p>
+      <p class="fecha">Match el {{ m.fecha }}</p>
+      @if (datos.tieneSinLeer(m.id)) {
+        <a class="boton" [routerLink]="['/chat', m.id]">{{ m.nombre }} te escribió</a>
+      } @else {
+        <a class="boton boton-borde" [routerLink]="['/chat', m.id]">Escribirle</a>
+      }
+    </li>
+  } @empty {
+    <li class="vacio">Aún no tienes matches. Ve a <a routerLink="/hacer-match">Hacer Match</a> para conocer gente.</li>
+  }
+</ul>
