@@ -1,0 +1,11 @@
+@if (cookies.consentimiento() === null) {
+  <aside class="banner postal" role="region" aria-label="Aviso de cookies">
+    <p>
+      Usamos cookies para recordar tu correo al iniciar sesión. Puedes aceptarlas o rechazarlas y cambiarlo cuando quieras en <strong>Mi perfil</strong>.
+    </p>
+    <div class="botones">
+      <button type="button" class="boton" (click)="cookies.aceptar()">Aceptar</button>
+      <button type="button" class="boton boton-borde" (click)="cookies.rechazar()">Rechazar</button>
+    </div>
+  </aside>
+}

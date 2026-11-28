@@ -1,0 +1,100 @@
+<div class="pagina">
+  <div class="postal">
+    <div class="franja" aria-hidden="true"></div>
+    <main class="contenido">
+      @if (tipo() === 'privacidad') {
+        <div class="etiqueta-grande">Tu información</div>
+        <h1>Política de privacidad</h1>
+        <p class="fecha">Última actualización: 28 de noviembre de 2026</p>
+        <p class="aviso-legal">Amigos de amigos es un proyecto académico. Este texto describe cómo funciona esta versión y no reemplaza asesoría legal.</p>
+
+        <h2>1. Qué datos recogemos</h2>
+        <ul>
+          <li>Datos de tu cuenta: nombre, usuario, correo, edad y contraseña (se guarda convertida en un hash, nunca en texto).</li>
+          <li>Datos de tu perfil: género, a quién quieres conocer, ciudad, zona aproximada, descripción e intereses.</li>
+          <li>Tu actividad: amigos, matches, mensajes de chat y a quién ya viste.</li>
+        </ul>
+
+        <h2>2. Tu ubicación</h2>
+        <p>Solo la pedimos si pulsas «Usar mi ubicación», y tú puedes negar el permiso y escribir tu ciudad. Guardamos la ciudad y una zona aproximada de unos 5 km, nunca tu dirección ni tus coordenadas exactas. En el mapa mostramos solo esa zona.</p>
+
+        <h2>3. Dónde se guardan tus datos</h2>
+        <p>En esta versión, todo se guarda en tu propio navegador (<code>localStorage</code>) y en cookies. No hay un servidor que reciba tus datos, así que si borras los datos del navegador o eliminas tu cuenta, desaparecen. Si en el futuro se agrega un servidor, esta política se actualizará antes.</p>
+
+        <h2>4. Cookies</h2>
+        <ul>
+          <li><strong>consentimiento</strong>: recuerda si aceptaste o rechazaste las cookies.</li>
+          <li><strong>recordar_correo</strong>: guarda tu correo si marcas «Recordar mi correo». Solo se usa si aceptas las cookies.</li>
+        </ul>
+        <p>Puedes verlas y borrarlas en Mi perfil.</p>
+
+        <h2>5. Servicios de terceros</h2>
+        <ul>
+          <li>BigDataCloud: recibe tus coordenadas redondeadas para decirnos el nombre de tu ciudad.</li>
+          <li>OpenStreetMap (mapa y búsqueda de ciudades) y Google Fonts (tipografías): reciben la información técnica normal de una visita, como tu dirección IP.</li>
+        </ul>
+
+        <h2>6. Quién ve tu información</h2>
+        <p>Otras personas ven tu nombre, edad, ciudad, descripción e intereses, y la conexión de amigos que te une a ellas. Tu correo, tu contraseña y tu zona exacta no se muestran a nadie.</p>
+
+        <h2>7. Tus derechos</h2>
+        <p>Puedes editar tu perfil, cambiar tu contraseña, borrar tus cookies y <strong>eliminar tu cuenta</strong> en Mi perfil. Al eliminarla se borran todos tus datos guardados.</p>
+
+        <h2>8. Menores de edad</h2>
+        <p>Amigos de amigos es solo para personas de 18 años o más.</p>
+
+        <h2>9. Contacto</h2>
+        <p>Dudas sobre esta política: <em>[escribe aquí el correo de contacto del equipo]</em>.</p>
+
+        <div class="otros">
+          <a routerLink="/terminos" class="boton boton-borde">Ver términos de uso</a>
+        </div>
+      } @else {
+        <div class="etiqueta-grande">Reglas de la casa</div>
+        <h1>Términos de uso</h1>
+        <p class="fecha">Última actualización: 28 de noviembre de 2026</p>
+        <p class="aviso-legal">Amigos de amigos es un proyecto académico. Estos términos explican las reglas de esta versión y no reemplazan asesoría legal.</p>
+
+        <h2>1. Qué es Amigos de amigos</h2>
+        <p>Una aplicación para conocer gente nueva a través de amigos en común. Solo ves personas conectadas con tus amigos, y siempre sabes quién te presenta.</p>
+
+        <h2>2. Quién puede usarla</h2>
+        <ul>
+          <li>Personas de 18 años o más.</li>
+          <li>Una cuenta por persona, con información real y tuya.</li>
+        </ul>
+
+        <h2>3. Cómo comportarte</h2>
+        <ul>
+          <li>Trata a las demás personas con respeto.</li>
+          <li>No acoses, amenaces ni insultes.</li>
+          <li>No te hagas pasar por otra persona.</li>
+          <li>No envíes spam, publicidad ni enlaces engañosos.</li>
+          <li>No compartas información privada de otras personas sin su permiso.</li>
+        </ul>
+
+        <h2>4. Tu cuenta</h2>
+        <p>Eres responsable de tu contraseña. Puedes cambiarla o eliminar tu cuenta cuando quieras desde Mi perfil.</p>
+
+        <h2>5. Contenido</h2>
+        <p>Lo que escribes (descripción, intereses, mensajes) es tuyo y eres responsable de ello. Puedes quitar un amigo o dejar de hablar con alguien en cualquier momento.</p>
+
+        <h2>6. Seguridad</h2>
+        <p>Hacemos lo posible por proteger tus datos, pero en esta versión de demostración la información vive en tu navegador y no ofrecemos garantías de seguridad como las de un servicio comercial.</p>
+
+        <h2>7. Cambios</h2>
+        <p>Podemos actualizar estos términos. Si el cambio es importante, te lo avisaremos en la aplicación.</p>
+
+        <h2>8. Datos personales</h2>
+        <p>El tratamiento de tus datos se explica en la política de privacidad.</p>
+
+        <div class="otros">
+          <a routerLink="/privacidad" class="boton boton-borde">Ver política de privacidad</a>
+        </div>
+      }
+      <div class="otros">
+        <a routerLink="/" class="boton">Volver al inicio</a>
+      </div>
+    </main>
+  </div>
+</div>
