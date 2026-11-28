@@ -1,0 +1,155 @@
+<div class="etiqueta-grande">Mi perfil</div>
+<h1>{{ datos.perfil().nombre }}</h1>
+@if (guardado()) { <p class="aviso" role="status">Cambios guardados.</p> }
+
+<div class="rejilla">
+  <section class="postal tarjeta">
+    <div class="foto"><app-foto-sello etiqueta="Tu foto de perfil" tamano="chico" [src]="datos.fotoPrincipalSrc()" /></div>
+
+    <app-mis-fotos />
+
+    @if (!editando()) {
+      <p class="usuario">&#64;{{ datos.perfil().usuario }}</p>
+      <div class="filas-postal">
+        <div class="vertical"></div>
+        <div class="renglones">
+          <div class="renglon"><span class="etiqueta">Ciudad</span><span class="valor">{{ datos.perfil().ciudad }}</span></div>
+          <div class="renglon"><span class="etiqueta">Correo</span><span class="valor">{{ cuenta.correo() }}</span></div>
+          <div class="renglon"><span class="etiqueta">Edad</span><span class="valor">{{ datos.perfil().edad }} años</span></div>
+          <div class="renglon"><span class="etiqueta">Sobre mí</span><span class="valor">{{ datos.perfil().bio }}</span></div>
+          <div class="renglon"><span class="etiqueta">Quiero conocer</span><span class="valor">{{ datos.perfil().interesadoEn === 'mujeres' ? 'Mujeres' : datos.perfil().interesadoEn === 'hombres' ? 'Hombres' : 'Ambos' }}</span></div>
+          <div class="renglon"><span class="etiqueta">Intereses <span class="sub">(arrástralos para ordenarlos)</span></span><span class="valor">{{ datos.perfil().intereses.join(' · ') }}</span></div>
+        </div>
+      </div>
+      @if (datos.mostrarMapa()) {
+        <div class="mapa-perfil">
+          <div class="etiqueta">Dónde vivo (zona aproximada)</div>
+          <app-mapa [ciudad]="datos.perfil().ciudad" [lat]="datos.perfil().lat ?? null" [lng]="datos.perfil().lng ?? null" [altura]="220" />
+        </div>
+      }
+      <button type="button" class="boton" (click)="editar()">Editar perfil</button>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <label class="etiqueta" for="nombre">Nombre</label>
+        <input id="nombre" class="campo" formControlName="nombre" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) { <p class="error" role="alert">
+          @if (form.controls.nombre.hasError('soloLetras')) { Usa solo letras: sin números ni símbolos. }
+          @else if (form.controls.nombre.hasError('maxlength')) { Máximo 40 caracteres. }
+          @else { Escribe tu nombre (mínimo 3 letras, los espacios no cuentan). }
+        </p> }
+
+        <label class="etiqueta" for="edad">Edad</label>
+        <input id="edad" class="campo" type="number" formControlName="edad" />
+        @if (form.controls.edad.touched && form.controls.edad.invalid) { <p class="error" role="alert">Escribe una edad entera entre 18 y 99.</p> }
+
+        <label class="etiqueta" for="ciudad">Ciudad</label>
+        <div class="fila-form">
+          <input id="ciudad" class="campo" formControlName="ciudad" (input)="olvidarDeteccion()" />
+          <button type="button" class="boton boton-borde" (click)="detectar()">Usar mi ubicación</button>
+        </div>
+        @if (form.controls.ciudad.touched && form.controls.ciudad.invalid) { <p class="error" role="alert">Indica tu ciudad (usa el botón o escríbela).</p> }
+        @if (estadoCiudad()) { <p [class]="errorCiudad() ? 'error' : 'ayuda'" [attr.role]="errorCiudad() ? 'alert' : 'status'">{{ estadoCiudad() }}</p> }
+        @if (detectada(); as d) { <app-mapa [ciudad]="d.ciudad" [lat]="d.lat" [lng]="d.lng" [altura]="200" /> }
+
+        <label class="etiqueta" for="genero">Género</label>
+        <select id="genero" class="campo" formControlName="genero">
+          @for (g of generos; track g.valor) { <option [value]="g.valor">{{ g.texto }}</option> }
+        </select>
+
+        <label class="etiqueta" for="interes">Quiero conocer</label>
+        <select id="interes" class="campo" formControlName="interesadoEn">
+          @for (i of interes; track i.valor) { <option [value]="i.valor">{{ i.texto }}</option> }
+        </select>
+
+        <label class="etiqueta" for="bio">Sobre mí ({{ form.controls.bio.value.length }}/160)</label>
+        <textarea id="bio" class="campo" rows="3" formControlName="bio"></textarea>
+        @if (form.controls.bio.invalid) { <p class="error" role="alert">Máximo 160 caracteres.</p> }
+
+        <span class="etiqueta">Intereses <span class="sub">(arrástralos para ordenarlos)</span></span>
+        <ul class="chips" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="reordenar($event)" aria-label="Intereses. Arrástralos para cambiar el orden.">
+          @for (i of intereses(); track i) {
+            <li cdkDrag class="chip"><span class="asa" aria-hidden="true">⋮⋮</span> {{ i }} <button type="button" (click)="quitarInteres(i)" [attr.aria-label]="'Quitar ' + i">×</button></li>
+          }
+        </ul>
+        <div class="fila-form">
+          <input class="campo" [formControl]="nuevoInteres" placeholder="Agregar interés" aria-label="Nuevo interés" (keydown.enter)="$event.preventDefault(); agregarInteres()" />
+          <button type="button" class="boton boton-borde" (click)="agregarInteres()">Agregar</button>
+        </div>
+
+        @if (form.touched && form.invalid) { <p class="error" role="alert">Revisa los campos marcados antes de guardar.</p> }
+        <div class="botones">
+          <button type="submit" class="boton">Guardar</button>
+          <button type="button" class="boton boton-borde" (click)="cancelar()">Cancelar</button>
+        </div>
+      </form>
+    }
+  </section>
+
+  <section class="ajustes">
+    <div class="encabezado-seccion">Privacidad</div>
+    <div class="ajuste"><span>Mostrar el mapa de mi zona en mi perfil</span><app-interruptor [(checked)]="datos.mostrarMapa" etiqueta="Mostrar el mapa de mi zona en mi perfil" /></div>
+
+    <div class="encabezado-seccion">Cookies</div>
+    <p class="estado-cookies">
+      Estado:
+      <strong>{{ cookies.consentimiento() === 'aceptado' ? 'aceptadas' : cookies.consentimiento() === 'rechazado' ? 'rechazadas' : 'sin elegir' }}</strong>
+    </p>
+    @if (cookies.lista().length) {
+      <ul class="lista-cookies">
+        @for (c of cookies.lista(); track c.nombre) {
+          <li><code>{{ c.nombre }}</code> = {{ c.valor }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="ayuda">No hay cookies guardadas.</p>
+    }
+    <div class="botones">
+      @if (cookies.consentimiento() !== 'aceptado') { <button type="button" class="boton boton-borde" (click)="cookies.aceptar()">Aceptar cookies</button> }
+      <button type="button" class="boton boton-borde" (click)="cookies.borrarTodas()">Borrar mis cookies</button>
+    </div>
+
+    <div class="encabezado-seccion">Cuenta</div>
+    @if (mensajeCuenta()) { <p class="aviso" role="status">{{ mensajeCuenta() }}</p> }
+    <div class="botones">
+      <button type="button" class="boton boton-borde" (click)="abrirPanel('clave')" [attr.aria-expanded]="panel() === 'clave'">Cambiar contraseña</button>
+      <button type="button" class="boton boton-borde" (click)="cerrarSesion()">Cerrar sesión</button>
+      <button type="button" class="boton boton-peligro" (click)="abrirPanel('eliminar')" [attr.aria-expanded]="panel() === 'eliminar'">Eliminar cuenta</button>
+    </div>
+
+    @if (panel() === 'clave') {
+      <form class="panel-cuenta" [formGroup]="formClave" (ngSubmit)="cambiarClave()" novalidate>
+        <label class="etiqueta" for="c-actual">Contraseña actual</label>
+        <input id="c-actual" class="campo" type="password" formControlName="actual" autocomplete="current-password" />
+        @if (formClave.controls.actual.touched && formClave.controls.actual.invalid) { <p class="error" role="alert">Escribe tu contraseña actual.</p> }
+
+        <label class="etiqueta" for="c-nueva">Contraseña nueva</label>
+        <input id="c-nueva" class="campo" type="password" formControlName="nueva" autocomplete="new-password" />
+        @if (formClave.controls.nueva.touched && formClave.controls.nueva.invalid) { <p class="error" role="alert">Mínimo 8 caracteres.</p> }
+
+        <label class="etiqueta" for="c-repetir">Repite la nueva</label>
+        <input id="c-repetir" class="campo" type="password" formControlName="repetir" autocomplete="new-password" />
+        @if (formClave.controls.repetir.touched && formClave.hasError('noCoincide')) { <p class="error" role="alert">Las contraseñas no coinciden.</p> }
+
+        @if (errorCuenta()) { <p class="error" role="alert">{{ errorCuenta() }}</p> }
+        <div class="botones">
+          <button type="submit" class="boton">Guardar contraseña</button>
+          <button type="button" class="boton boton-borde" (click)="panel.set('ninguno')">Cancelar</button>
+        </div>
+      </form>
+    }
+
+    @if (panel() === 'eliminar') {
+      <form class="panel-cuenta peligro" (submit)="$event.preventDefault(); eliminarCuenta()" novalidate>
+        <p><strong>Esto borra tu cuenta y todos tus datos de este navegador.</strong> No se puede deshacer.</p>
+        <label class="etiqueta" for="c-eliminar">Escribe tu contraseña para confirmar</label>
+        <input id="c-eliminar" class="campo" type="password" [formControl]="claveEliminar" autocomplete="current-password" />
+        @if (claveEliminar.touched && claveEliminar.invalid) { <p class="error" role="alert">Escribe tu contraseña.</p> }
+        @if (errorCuenta()) { <p class="error" role="alert">{{ errorCuenta() }}</p> }
+        <div class="botones">
+          <button type="submit" class="boton boton-peligro lleno">Sí, eliminar mi cuenta</button>
+          <button type="button" class="boton boton-borde" (click)="panel.set('ninguno')">Cancelar</button>
+        </div>
+      </form>
+    }
+  </section>
+</div>
