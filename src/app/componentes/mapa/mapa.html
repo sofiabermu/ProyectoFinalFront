@@ -1,0 +1,7 @@
+<div class="marco" [style.height.px]="altura()">
+  <div #contenedor class="mapa" role="img" [attr.aria-label]="'Mapa de la zona aproximada de ' + ciudad()"></div>
+  @if (estado() === 'sin-ubicacion') {
+    <p class="sin">No pudimos ubicar «{{ ciudad() }}» en el mapa.</p>
+  }
+</div>
+<p class="nota">Zona aproximada · mapa © OpenStreetMap</p>
