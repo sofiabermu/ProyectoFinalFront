@@ -1,0 +1,38 @@
+<div class="capa">
+  <button type="button" class="fondo" aria-label="Cerrar ventana" (click)="cerrar.emit()"></button>
+
+  <div class="ventana postal" role="dialog" aria-modal="true" aria-labelledby="perfil-titulo">
+    <div class="franja" aria-hidden="true"></div>
+    <div class="contenido">
+      <div class="cabecera">
+        <div>
+          <div class="etiqueta-grande">Te dio «me gusta» · {{ candidato().ciudad }}</div>
+          <h2 id="perfil-titulo">{{ candidato().nombre }}, {{ candidato().edad }}</h2>
+        </div>
+        <button #botonCerrar type="button" class="cerrar" aria-label="Cerrar" (click)="cerrar.emit()">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M7 7 L25 25 M25 7 L7 25" stroke="var(--crema-2)" stroke-width="5" stroke-linecap="round" fill="none" /></svg>
+        </button>
+      </div>
+
+      <div class="cuerpo">
+        <div class="foto"><app-foto-sello [etiqueta]="'Foto de ' + candidato().nombre" [src]="candidato().foto" tamano="chico" /></div>
+        <div>
+          <p class="bio">{{ candidato().bio }}</p>
+          <ul class="gustos">
+            @for (g of candidato().gustos; track g) { <li>{{ g }}</li> }
+          </ul>
+          <p class="nota">Te presenta {{ candidato().presentaPor }}: “{{ candidato().nota }}”</p>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="redondo equis" aria-label="Pasar" (click)="pasar.emit()">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M7 7 L25 25 M25 7 L7 25" stroke="var(--rojo)" stroke-width="4.5" stroke-linecap="round" fill="none" /></svg>
+        </button>
+        <button type="button" class="redondo corazon" aria-label="Me gusta" (click)="meGusta.emit()">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 28 C4 19 3 11 8.5 8 C12 6.2 15 8 16 10.5 C17 8 20 6.2 23.5 8 C29 11 28 19 16 28 Z" fill="var(--crema-2)" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

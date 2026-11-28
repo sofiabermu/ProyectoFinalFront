@@ -1,0 +1,60 @@
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: min(140px, 10vh) 24px 40px;
+  overflow-y: auto;
+}
+.fondo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--fondo-modal);
+  cursor: pointer;
+  animation: aparecer 0.25s ease both;
+}
+.ventana {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 10px 10px 0 var(--sombra);
+  animation: entrar 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.contenido { padding: 28px 36px 32px; }
+
+.cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+h2 { margin-top: 6px; font-size: 38px; line-height: 1.05; }
+.cerrar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rojo);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.cerrar:hover { transform: scale(1.06); }
+
+
+.cuerpo { display: grid; grid-template-columns: 150px 1fr; gap: 22px; margin: 18px 0 6px; align-items: start; }
+.bio { font-size: 22px; line-height: 1.25; margin: 0 0 12px; }
+.gustos { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gustos li { padding: 2px 14px; border: 2px solid var(--salmon); border-radius: 999px; background: var(--rosa); font-size: 19px; }
+.nota { font-size: 19px; font-style: italic; margin: 4px 0 0; }
+.acciones { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+.redondo { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 4px solid var(--rojo); cursor: pointer; box-shadow: 3px 3px 0 var(--sombra-suave); }
+.redondo:hover { transform: scale(1.06); }
+.equis { background: var(--crema); }
+.corazon { background: var(--rojo); }
+@media (max-width: 560px) { .cuerpo { grid-template-columns: 1fr; } .foto { max-width: 150px; } .contenido { padding: 22px 18px; } h2 { font-size: 30px; } }
