@@ -1,0 +1,43 @@
+<svg
+  viewBox="0 0 220 220"
+  [attr.width]="tamano()"
+  [attr.height]="tamano()"
+  role="img"
+  [attr.aria-label]="'Conexión en común: ' + nombre()"
+  [style.transform]="'rotate(' + rotacion() + 'deg)'"
+>
+  <defs>
+    <path [attr.id]="uid + 'arriba'" d="M 44,110 A 66,66 0 0 1 176,110" />
+    <path [attr.id]="uid + 'abajo'" d="M 33,110 A 77,77 0 0 0 187,110" />
+    <filter [attr.id]="uid + 'tinta'" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="onda" />
+      <feDisplacementMap in="SourceGraphic" in2="onda" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="borde" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="grano" />
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 0 0 0 -2.2" result="motas" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="21" result="mancha" />
+      <feColorMatrix in="mancha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 0 0 0.1" result="tenue" />
+      <feComposite in="borde" in2="motas" operator="in" result="a" />
+      <feComposite in="a" in2="tenue" operator="in" />
+    </filter>
+  </defs>
+  <g [attr.filter]="'url(#' + uid + 'tinta)'" opacity="0.95" stroke="var(--tinta-sello)" fill="none">
+    <circle cx="110" cy="110" r="100" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 13.09" />
+    <circle cx="110" cy="110" r="87" stroke-width="2.5" />
+    <circle cx="110" cy="110" r="60" stroke-width="2" />
+    <rect x="50" y="95" width="120" height="30" rx="3" stroke-width="2.5" />
+    <rect x="54" y="99" width="112" height="22" rx="2" stroke-width="1" />
+    <g fill="var(--tinta-sello)" stroke="none">
+      <polygon points="110,66 112.6,73.5 120.5,73.5 114.2,78.2 116.5,86 110,81.3 103.5,86 105.8,78.2 99.5,73.5 107.4,73.5" />
+      <polygon points="110,134 112.6,141.5 120.5,141.5 114.2,146.2 116.5,154 110,149.3 103.5,154 105.8,146.2 99.5,141.5 107.4,141.5" />
+      <g font-family="'Courier Prime', monospace" font-weight="700">
+        <text font-size="16" letter-spacing="3.5">
+          <textPath [attr.href]="'#' + uid + 'arriba'" startOffset="50%" text-anchor="middle">CONEXIÓN</textPath>
+        </text>
+        <text font-size="16" letter-spacing="3.5">
+          <textPath [attr.href]="'#' + uid + 'abajo'" startOffset="50%" text-anchor="middle">CONEXIÓN</textPath>
+        </text>
+        <text x="110" y="116" text-anchor="middle" font-size="17" letter-spacing="3">{{ nombre().toUpperCase() }}</text>
+      </g>
+    </g>
+  </g>
+</svg>
