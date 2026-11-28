@@ -1,0 +1,138 @@
+<div class="pagina">
+  <div class="postal">
+    <div class="franja" aria-hidden="true"></div>
+
+    <nav class="barra" aria-label="Secciones">
+      <strong class="logo">Amigos de amigos</strong>
+      <span class="enlaces">
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#quienes-somos">¿Quiénes somos?</a>
+        <a href="#unirme" (click)="cambiarModo('registro')">Registro</a>
+        <a href="#unirme" (click)="cambiarModo('ingreso')">Iniciar sesión</a>
+      </span>
+    </nav>
+
+    <header class="hero">
+      <div class="texto">
+        <div class="etiqueta-grande">Una postal de tus amigos</div>
+        <h1>Conoce gente nueva, <em>presentada por tus amigos</em></h1>
+        <p>Solo ves amigos de tus amigos. Sin desconocidos, siempre sabes quién te presenta.</p>
+        <a class="boton" href="#unirme">Crear mi cuenta</a>
+      </div>
+      <div class="sellos" aria-hidden="true">
+        <div class="viaje"><app-sello-conexion nombre="Laura" [tamano]="170" /></div>
+        <div class="ciudad"><app-matasellos ciudad="Manizales" detalle="Colombia" [ancho]="220" /></div>
+      </div>
+    </header>
+
+    <section class="confianza" aria-label="Sellos de confianza">
+      <div class="sello-c"><strong>Solo conocidos</strong><span>Amigos de tus amigos</span></div>
+      <div class="sello-c"><strong>Solo tu ciudad</strong><span>Nunca tu ubicación exacta</span></div>
+      <div class="sello-c"><strong>Chats privados</strong><span>Solo entre las dos personas</span></div>
+    </section>
+
+    <section id="como-funciona" class="seccion">
+      <div class="encabezado-seccion">¿Cómo funciona?</div>
+      <ol class="pasos">
+        @for (p of pasos; track p.n) {
+          <li class="paso">
+            <span class="numero">{{ p.n }}</span>
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.texto }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="quienes-somos" class="seccion">
+      <div class="encabezado-seccion">¿Quiénes somos?</div>
+      <p class="somos">Somos un equipo que cree que las mejores amistades llegan por las personas que ya quieres. Creamos un lugar donde conocer gente nueva no es un riesgo: cada perfil llega con el nombre de quien te lo presenta.</p>
+    </section>
+
+    <section id="unirme" class="seccion">
+      <div class="pestanas" role="tablist">
+        <button type="button" role="tab" [attr.aria-selected]="modo() === 'registro'" [class.activa]="modo() === 'registro'" (click)="cambiarModo('registro')">Registro</button>
+        <button type="button" role="tab" [attr.aria-selected]="modo() === 'ingreso'" [class.activa]="modo() === 'ingreso'" (click)="cambiarModo('ingreso')">Iniciar sesión</button>
+      </div>
+
+      @if (modo() === 'registro') {
+        <form class="formulario" [formGroup]="registro" (ngSubmit)="enviarRegistro()" novalidate>
+          <label class="etiqueta" for="r-nombre">Nombre</label>
+          <input id="r-nombre" class="campo" formControlName="nombre" autocomplete="name" />
+          @if (registro.controls.nombre.touched && registro.controls.nombre.invalid) { <p class="error" role="alert">
+            @if (registro.controls.nombre.hasError('soloLetras')) { Usa solo letras: sin números ni símbolos. }
+            @else if (registro.controls.nombre.hasError('maxlength')) { Máximo 40 caracteres. }
+            @else { Escribe tu nombre (mínimo 3 letras, los espacios no cuentan). }
+          </p> }
+
+          <label class="etiqueta" for="r-usuario">Usuario</label>
+          <input id="r-usuario" class="campo" formControlName="usuario" autocomplete="username" />
+          @if (registro.controls.usuario.touched && registro.controls.usuario.invalid) { <p class="error" role="alert">
+            @if (registro.controls.usuario.hasError('usuarioInicio')) { Debe empezar por una letra. }
+            @else if (registro.controls.usuario.hasError('usuarioCorto')) { Mínimo 3 caracteres (sin contar la &#64;). }
+            @else { Solo letras, números, punto o guion bajo (máximo 30). }
+          </p> }
+
+          <label class="etiqueta" for="r-correo">Correo</label>
+          <input id="r-correo" class="campo" type="email" formControlName="correo" autocomplete="email" />
+          @if (registro.controls.correo.touched && registro.controls.correo.invalid) { <p class="error" role="alert">Escribe un correo válido, por ejemplo nombre&#64;correo.com.</p> }
+          @if (sugerencia(); as s) {
+            <p class="ayuda" role="status">¿Quisiste decir <button type="button" class="boton-texto" (click)="aplicarSugerencia()">{{ s }}</button>?</p>
+          }
+
+          <label class="etiqueta" for="r-edad">Edad</label>
+          <input id="r-edad" class="campo" type="number" step="1" formControlName="edad" />
+          @if (registro.controls.edad.touched && registro.controls.edad.invalid) { <p class="error" role="alert">Escribe una edad entera entre 18 y 99.</p> }
+
+          <fieldset class="genero">
+            <legend class="etiqueta">Soy</legend>
+            @for (g of generos; track g.valor) {
+              <label class="opcion"><input type="radio" formControlName="genero" [value]="g.valor" (change)="elegirGenero(g.valor)" /> {{ g.texto }}</label>
+            }
+          </fieldset>
+          @if (registro.controls.genero.touched && registro.controls.genero.invalid) { <p class="error" role="alert">Elige una opción.</p> }
+
+          <label class="etiqueta" for="r-ciudad">Ciudad</label>
+          <div class="fila-form">
+            <input id="r-ciudad" class="campo" formControlName="ciudad" (input)="olvidarDeteccion()" />
+            <button type="button" class="boton boton-borde" (click)="detectar()">Usar mi ubicación</button>
+          </div>
+          @if (estadoCiudad()) { <p [class]="errorCiudad() ? 'error' : 'ayuda'" [attr.role]="errorCiudad() ? 'alert' : 'status'">{{ estadoCiudad() }}</p> }
+          @if (detectada(); as d) { <app-mapa [ciudad]="d.ciudad" [lat]="d.lat" [lng]="d.lng" [altura]="200" /> }
+          @if (registro.controls.ciudad.touched && registro.controls.ciudad.invalid) { <p class="error" role="alert">Indica tu ciudad.</p> }
+
+          <label class="etiqueta" for="r-clave">Contraseña</label>
+          <input id="r-clave" class="campo" type="password" formControlName="clave" autocomplete="new-password" />
+          @if (registro.controls.clave.touched && registro.controls.clave.invalid) { <p class="error" role="alert">Mínimo 8 caracteres.</p> }
+
+          <label class="etiqueta" for="r-repetir">Repite la contraseña</label>
+          <input id="r-repetir" class="campo" type="password" formControlName="repetir" autocomplete="new-password" />
+          @if (registro.controls.repetir.touched && registro.hasError('noCoincide')) { <p class="error" role="alert">Las contraseñas no coinciden.</p> }
+
+          <label class="acepto"><input type="checkbox" formControlName="acepto" /> <span>Acepto los <a routerLink="/terminos" target="_blank" class="enlace-legal">términos de uso</a> y la <a routerLink="/privacidad" target="_blank" class="enlace-legal">política de privacidad</a></span></label>
+          @if (registro.controls.acepto.touched && registro.controls.acepto.invalid) { <p class="error" role="alert">Debes aceptar para continuar.</p> }
+
+          @if (errorForm()) { <p class="error" role="alert">{{ errorForm() }}</p> }
+          <button type="submit" class="boton" [disabled]="registro.invalid">Crear cuenta</button>
+        </form>
+      } @else {
+        <form class="formulario" [formGroup]="ingreso" (ngSubmit)="enviarIngreso()" novalidate>
+          <label class="etiqueta" for="i-correo">Correo</label>
+          <input id="i-correo" class="campo" type="email" formControlName="correo" autocomplete="email" />
+          @if (ingreso.controls.correo.touched && ingreso.controls.correo.invalid) { <p class="error" role="alert">Escribe un correo válido, por ejemplo nombre&#64;correo.com.</p> }
+
+          <label class="etiqueta" for="i-clave">Contraseña</label>
+          <input id="i-clave" class="campo" type="password" formControlName="clave" autocomplete="current-password" />
+          @if (ingreso.controls.clave.touched && ingreso.controls.clave.invalid) { <p class="error" role="alert">Escribe tu contraseña.</p> }
+
+          <label class="acepto"><input type="checkbox" formControlName="recordar" /> Recordar mi correo en este dispositivo (cookie)</label>
+          @if (ingreso.controls.recordar.value && cookies.consentimiento() !== 'aceptado') {
+            <p class="ayuda">Para recordarlo debes aceptar las cookies del aviso.</p>
+          }
+          @if (errorForm()) { <p class="error" role="alert">{{ errorForm() }}</p> }
+          <button type="submit" class="boton" [disabled]="ingreso.invalid">Entrar</button>
+        </form>
+      }
+    </section>
+  </div>
+</div>

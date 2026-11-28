@@ -1,0 +1,11 @@
+<button
+  type="button"
+  role="switch"
+  class="pista"
+  [class.encendido]="checked()"
+  [attr.aria-checked]="checked()"
+  [attr.aria-label]="etiqueta()"
+  (click)="alternar()"
+>
+  <span class="bola"></span>
+</button>
