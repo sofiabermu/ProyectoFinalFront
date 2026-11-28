@@ -1,0 +1,76 @@
+<div class="encabezado">
+  <div>
+    <div class="etiqueta-grande">Mis conexiones</div>
+    <h1>Amigos ({{ datos.amigos().length }})</h1>
+  </div>
+  <p class="ayuda">Con tus amigos no se hace match: ellos son los que te presentan a otras personas.</p>
+</div>
+
+<div class="rejilla">
+  <section aria-label="Lista de amigos">
+    <input class="campo" type="search" [formControl]="buscar" placeholder="Buscar por nombre o usuario" aria-label="Buscar amigos" />
+
+    <ul class="lista">
+      @for (a of filtrados(); track a.id) {
+        <li>
+          <button type="button" class="fila" [class.activa]="a.id === seleccionadoId()" (click)="elegir(a.id)">
+            <span class="inicial">{{ a.nombre.charAt(0) }}</span>
+            <span class="datos">
+              <span class="nombre">{{ a.nombre }}</span>
+              <span class="usuario">&#64;{{ a.usuario }} · {{ a.ciudad }}</span>
+            </span>
+          </button>
+        </li>
+      } @empty {
+        <li class="sin-resultados">No encontramos amigos con ese nombre.</li>
+      }
+    </ul>
+
+    <form class="agregar" [formGroup]="agregar" (ngSubmit)="enviar()" novalidate>
+      <label for="usuario" class="etiqueta">Agregar por usuario</label>
+      <div class="fila-form">
+        <input id="usuario" class="campo" formControlName="usuario" placeholder="&#64;usuario" autocomplete="off" />
+        <button type="submit" class="boton" [disabled]="agregar.invalid">Enviar</button>
+      </div>
+      @if (agregar.controls.usuario.touched && agregar.controls.usuario.invalid) {
+        <p class="error" role="alert">
+          @if (agregar.controls.usuario.hasError('required')) { Escribe un usuario. }
+          @else if (agregar.controls.usuario.hasError('usuarioInicio')) { El usuario debe empezar por una letra. }
+          @else if (agregar.controls.usuario.hasError('usuarioCorto')) { El usuario necesita al menos 3 caracteres (sin contar la &#64;). }
+          @else if (agregar.controls.usuario.hasError('usuarioInvalido')) { Solo letras, números, punto y guion bajo (máximo 30). }
+          @else if (agregar.controls.usuario.hasError('yaExiste')) { Ya es tu amigo o ya le enviaste solicitud. }
+        </p>
+      }
+      @if (mensaje()) {
+        <p class="aviso" role="status">{{ mensaje() }}</p>
+      }
+    </form>
+  </section>
+
+  <aside id="detalle" class="detalle postal" aria-live="polite">
+    @if (seleccionado(); as a) {
+      <span class="inicial grande">{{ a.nombre.charAt(0) }}</span>
+      <h2>{{ a.nombre }}</h2>
+      <p class="usuario">&#64;{{ a.usuario }}</p>
+      <div class="filas-postal">
+        <div class="vertical"></div>
+        <div class="renglones">
+          <div class="renglon"><span class="etiqueta">Ciudad</span><span class="valor">{{ a.ciudad }}</span></div>
+          <div class="renglon"><span class="etiqueta">Sobre</span><span class="valor">{{ a.bio }}</span></div>
+          <div class="renglon"><span class="etiqueta">Gustos</span><span class="valor">{{ a.gustos }}</span></div>
+          <div class="renglon"><span class="etiqueta">Amigos desde</span><span class="valor">{{ a.desde }}</span></div>
+        </div>
+      </div>
+      <div class="mapa-amigo">
+        <div class="etiqueta">Dónde vive</div>
+        <app-mapa [ciudad]="a.ciudad" [altura]="200" />
+      </div>
+      <div class="botones">
+        <a class="boton" [routerLink]="['/chat', a.id]">Escribirle</a>
+        <button type="button" class="boton boton-peligro" (click)="quitar(a.id)">Quitar amigo</button>
+      </div>
+    } @else {
+      <p class="vacio">Elige un amigo de la lista para ver su información.</p>
+    }
+  </aside>
+</div>
