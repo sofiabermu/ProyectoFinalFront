@@ -1,0 +1,65 @@
+<div class="capa">
+  <!-- Fondo oscuro: al hacer clic se cierra -->
+  <button type="button" class="fondo" aria-label="Cerrar ventana" (click)="cerrar.emit()"></button>
+
+  <div class="ventana postal" role="dialog" aria-modal="true" aria-labelledby="conexion-titulo">
+    <div class="franja" aria-hidden="true"></div>
+    <div class="contenido">
+      <div class="cabecera">
+        <div>
+          <div class="etiqueta-grande">Conexión en común</div>
+          <h2 id="conexion-titulo">Así llegaste hasta {{ candidato().nombre }}</h2>
+        </div>
+        <button #botonCerrar type="button" class="cerrar" aria-label="Cerrar" (click)="cerrar.emit()">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <path d="M7 7 L25 25 M25 7 L7 25" stroke="var(--crema-2)" stroke-width="5" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cadena: Tú → amigo → persona -->
+      <div class="cadena">
+        <div class="nodo">
+          <span class="circulo yo">Tú</span>
+          <span>Tú</span>
+        </div>
+        <div class="enlace" aria-hidden="true"></div>
+        <div class="nodo">
+          <span class="circulo amigo">{{ candidato().presentaPor.charAt(0) }}</span>
+          <span>{{ candidato().presentaPor }}</span>
+        </div>
+        <div class="enlace" aria-hidden="true"></div>
+        <div class="nodo">
+          <span class="circulo persona">
+            @if (candidato().foto) { <img class="retrato" [src]="candidato().foto" [alt]="'Foto de ' + candidato().nombre" /> } @else {
+            <svg viewBox="0 0 300 360" width="70%" aria-hidden="true">
+              <circle cx="150" cy="120" r="64" fill="#1E1210" />
+              <path d="M30 360 C30 250 85 205 150 205 C215 205 270 250 270 360 Z" fill="#1E1210" />
+            </svg>
+            }
+          </span>
+          <span>{{ candidato().nombre }}</span>
+        </div>
+      </div>
+
+      <p class="resumen">Tienes {{ candidato().amigosEnComun.length }} {{ candidato().amigosEnComun.length === 1 ? 'amigo' : 'amigos' }} en común con {{ candidato().nombre }}.</p>
+
+      <ul class="lista">
+        @for (nombre of candidato().amigosEnComun; track nombre) {
+          <li>
+            <span class="inicial mini">{{ nombre.charAt(0) }}</span>
+            <span class="nombre">{{ nombre }}</span>
+            @if (nombre === candidato().presentaPor) {
+              <span class="etiqueta">Te presenta</span>
+            }
+          </li>
+        }
+      </ul>
+
+      <div class="pie">
+        <p>Solo ves perfiles de amigos de tus amigos, así siempre sabes quién te presenta.</p>
+        <button type="button" class="boton" (click)="cerrar.emit()">Entendido</button>
+      </div>
+    </div>
+  </div>
+</div>
