@@ -1,0 +1,49 @@
+<div class="chat">
+  <aside class="lista" aria-label="Conversaciones">
+    <div class="etiqueta-grande">Chats</div>
+    <ul>
+      @for (c of datos.conversaciones(); track c.id) {
+        <li>
+          <a class="fila" [class.activa]="c.id === actual()?.id" [routerLink]="['/chat', c.id]">
+            <span class="inicial">{{ c.nombre.charAt(0) }}</span>
+            <span class="datos">
+              <span class="nombre">{{ c.nombre }}</span>
+              <span class="tipo">{{ c.tipo }}</span>
+            </span>
+            @if (c.sinLeer) { <span class="punto" role="img" aria-label="Sin leer"></span> }
+          </a>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <section class="conversacion postal" aria-label="Conversación">
+    @if (actual(); as c) {
+      <header>
+        <span class="inicial">{{ c.nombre.charAt(0) }}</span>
+        <div>
+          <h1>{{ c.nombre }}</h1>
+          <p>{{ c.subtitulo }}</p>
+        </div>
+        <span class="candado">Chat privado</span>
+      </header>
+
+      <div class="mensajes">
+        @for (m of mensajes(); track $index) {
+          <div class="burbuja" [class.mia]="m.de === 'yo'">
+            <p>{{ m.texto }}</p>
+            <span>{{ m.hora }}</span>
+          </div>
+        }
+        <p class="inicio">{{ c.notaInicio }}</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="enviar()">
+        <input class="campo" formControlName="texto" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje" />
+        <button type="submit" class="boton" [disabled]="form.invalid">Enviar</button>
+      </form>
+    } @else {
+      <p class="vacio">Aún no tienes conversaciones.</p>
+    }
+  </section>
+</div>
