@@ -6,11 +6,7 @@ Proyecto final de Programación Frontend, hecho en **Angular 22** (componentes s
 
 ## Integrantes
 
-| Nombre | Usuario de Git |
-|---|---|
-| _Sofia Rudas Saenz_ | |
-| _Juan Jose Trujillo Rendon_ | |
-| _Sofia Bermudez Gonzalez_ | |
+Sofia Rudas Saenz, Juan Jose Trujillo Rendon, Sofia Bermudez Gonzalez
 
 ## Cómo ejecutarlo
 
