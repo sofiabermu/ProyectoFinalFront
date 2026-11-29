@@ -1,15 +1,16 @@
 # Amigos de amigos
 
 Una especie de "Tinder de amigos": solo te aparecen **amigos de tus amigos**, para conocer gente nueva con confianza.
-Proyecto final de Técnicas de Programación Frontend, hecho en **Angular 22** (componentes standalone, signals, Reactive Forms).
-El diseño es una "postal" vintage-moderna en rosa, salmón y rojo (en azul cuando la persona es hombre).
+Proyecto final de Programación Frontend, hecho en **Angular 22** (componentes standalone, signals, Reactive Forms).
+
 
 ## Integrantes
 
 | Nombre | Usuario de Git |
 |---|---|
-| _Escribe aquí el nombre del integrante 1_ | |
-| _Escribe aquí el nombre del integrante 2_ | |
+| _Sofia Rudas Saenz_ | |
+| _Juan Jose Trujillo Rendon_ | |
+| _Sofia Bermudez Gonzalez_ | |
 
 ## Cómo ejecutarlo
 
@@ -68,16 +69,3 @@ src/app/
   paginas/      inicio preferencias hacer-match conexiones matches chat perfil no-encontrado
 ```
 
-## Notas importantes
-
-- Los datos de amigos y personas sugeridas son **de ejemplo**. La cuenta, la contraseña (guardada con hash PBKDF2) y todo lo demás viven en el navegador (`localStorage`): sirve para la demo. En una app real la autenticación, los chats cifrados y los datos deben estar en un servidor.
-- La ubicación es siempre **aproximada** (≈5 km) y solo se guarda la ciudad y esa zona. Ciudad: BigDataCloud. Mapa y búsqueda de ciudades: OpenStreetMap (Leaflet y Nominatim).
-- Diseño de referencia: el boceto interactivo hecho en Claude (carpeta `docs/mockup` tiene el mockup original).
-
-## Fotos del perfil (banco, foto de perfil y galería)
-
-En **Mi perfil → Mis fotos** se suben fotos al *banco* (máx. 12; botón «Subir fotos» o soltando archivos sobre el banco). Cada foto tiene un **asa** (⋮⋮) para arrastrarla con Angular CDK Drag & Drop a la **foto de perfil** o a la **galería** (máx. 6, se reordena arrastrando). También hay botones «Perfil» y «Galería» como alternativa sin arrastrar. Las imágenes se reducen a 720 px (JPEG) y se guardan en `localStorage`.
-
-## Fotos de las personas de ejemplo
-
-Las personas de «Hacer Match» y «Matches» son ficticias, por eso sus fotos son retratos de ejemplo tomados de internet (servicio [randomuser.me](https://randomuser.me/photos), pensado para maquetas y demos). Se cargan por URL: **hace falta internet** en la demostración; sin conexión se muestra la silueta. Para dejarlas guardadas en el proyecto, descarga las imágenes a `public/personas/` y cambia el campo `foto` en `src/app/datos.ts`.
